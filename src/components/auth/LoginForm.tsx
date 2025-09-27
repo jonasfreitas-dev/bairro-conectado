@@ -21,9 +21,10 @@ import {
   GoogleAuthProvider,
   FacebookAuthProvider,
 } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import { doc, setDoc, getDoc } from 'firebase/firestore';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Por favor, insira um e-mail válido.' }),
@@ -69,7 +70,23 @@ export default function LoginForm() {
     setSocialLoading(provider);
     const authProvider = provider === 'google' ? new GoogleAuthProvider() : new FacebookAuthProvider();
     try {
-      await signInWithPopup(auth, authProvider);
+      const result = await signInWithPopup(auth, authProvider);
+      const user = result.user;
+
+      // Check if user already exists in Firestore
+      const userDocRef = doc(db, 'users', user.uid);
+      const userDoc = await getDoc(userDocRef);
+
+      if (!userDoc.exists()) {
+        // If user doesn't exist, create a new document
+        await setDoc(userDocRef, {
+          uid: user.uid,
+          displayName: user.displayName,
+          email: user.email,
+          role: 'morador', // Default role
+        });
+      }
+
       toast({
         title: 'Sucesso!',
         description: 'Login realizado com sucesso.',
