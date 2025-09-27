@@ -18,15 +18,15 @@ let db: Firestore;
 let storage: FirebaseStorage;
 
 if (typeof window !== 'undefined' && !getApps().length) {
-  app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db = getFirestore(app);
-  storage = getStorage(app);
+    app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    storage = getStorage(app);
 } else if (typeof window !== 'undefined') {
-  app = getApp();
-  auth = getAuth(app);
-  db = getFirestore(app);
-  storage = getStorage(app);
+    app = getApp();
+    auth = getAuth(app);
+    db = getFirestore(app);
+    storage = getStorage(app);
 } else {
   // Mocking for server-side rendering where Firebase is not initialized
   app = {} as FirebaseApp;
@@ -34,5 +34,6 @@ if (typeof window !== 'undefined' && !getApps().length) {
   db = {} as Firestore;
   storage = {} as FirebaseStorage;
 }
+
 
 export { app, auth, db, storage };
