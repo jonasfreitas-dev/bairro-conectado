@@ -54,7 +54,7 @@ export default function LoginForm() {
         title: 'Sucesso!',
         description: 'Login realizado com sucesso.',
       });
-      router.push('/demands');
+      router.refresh();
     } catch (error: any) {
       toast({
         variant: 'destructive',
@@ -73,17 +73,15 @@ export default function LoginForm() {
       const result = await signInWithPopup(auth, authProvider);
       const user = result.user;
 
-      // Check if user already exists in Firestore
       const userDocRef = doc(db, 'users', user.uid);
       const userDoc = await getDoc(userDocRef);
 
       if (!userDoc.exists()) {
-        // If user doesn't exist, create a new document
         await setDoc(userDocRef, {
           uid: user.uid,
           displayName: user.displayName,
           email: user.email,
-          role: 'morador', // Default role
+          role: 'morador',
         });
       }
 
@@ -91,7 +89,7 @@ export default function LoginForm() {
         title: 'Sucesso!',
         description: 'Login realizado com sucesso.',
       });
-      router.push('/demands');
+      router.refresh();
     } catch (error: any) {
       toast({
         variant: 'destructive',
